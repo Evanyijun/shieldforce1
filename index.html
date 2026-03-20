@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShieldForce — Factory-Direct Self-Defense Wholesale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #000000;
+      --bg2:     #111111;
+      --bg3:     #1d1d1f;
+      --bg4:     #2d2d2f;
+      --text:    #f5f5f7;
+      --muted:   #86868b;
+      --muted2:  #6e6e73;
+      --accent:  #2997ff;
+      --accent2: #30d158;
+      --wa:      #25D366;
+      --border:  rgba(255,255,255,0.08);
+      --border2: rgba(255,255,255,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── FADE UTILITY ── */
+    .fade-up {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+    }
+    .fade-up.visible { opacity: 1; transform: none; }
+
+    /* ────────────────────────────────
+       NAV  (Apple: thin, centred, glass)
+    ──────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: 48px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.72);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      width: 100%; max-width: 1024px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 22px;
+    }
+    .nav-logo {
+      font-size: 1rem; font-weight: 700; letter-spacing: -0.02em;
+      color: var(--text); text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links {
+      display: flex; gap: 0; list-style: none;
+      position: absolute; left: 50%; transform: translateX(-50%);
+    }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.8rem; font-weight: 400;
+      padding: 0 10px; letter-spacing: 0;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      font-size: 0.8rem; font-weight: 400; color: var(--accent);
+      text-decoration: none; transition: opacity 0.2s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { opacity: 0.8; }
+    .nav-hamburger {
+      display: none; flex-direction: column; gap: 4px;
+      cursor: pointer; padding: 4px;
+    }
+    .nav-hamburger span { display: block; width: 17px; height: 1.5px; background: var(--text); border-radius: 2px; }
+    .mobile-menu {
+      display: none; position: fixed; top: 48px; left: 0; right: 0;
+      background: rgba(0,0,0,0.95); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 22px; flex-direction: column; gap: 0; z-index: 999;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: var(--text); text-decoration: none; font-size: 1rem;
+      font-weight: 400; padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+
+    /* ────────────────────────────────
+       HERO SCROLL SECTIONS
+    ──────────────────────────────── */
+    #hero-wrapper { position: relative; }
+    .hs {
+      height: 100vh; min-height: 600px;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    #hs1 { background: #000; }
+    #hs1::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 60%, rgba(41,151,255,0.12) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 40% at 20% 30%, rgba(41,151,255,0.06) 0%, transparent 55%);
+      pointer-events: none;
+    }
+    #hs2 { background: #000; }
+    #hs2::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 50% at 50% 55%, rgba(255,55,95,0.14) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    #hs3 { background: #000; }
+    #hs3::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 50% at 50% 55%, rgba(48,209,88,0.11) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 24px;
+      max-width: 900px;
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 1s cubic-bezier(0.16,1,0.3,1), transform 1s cubic-bezier(0.16,1,0.3,1);
+    }
+    .hero-content.visible { opacity: 1; transform: none; }
+    .hs-eyebrow {
+      font-size: 0.95rem; font-weight: 600;
+      color: var(--accent); margin-bottom: 0.5rem;
+      letter-spacing: 0;
+    }
+    .hs-title {
+      font-size: clamp(3.2rem, 8vw, 7rem);
+      font-weight: 700; letter-spacing: -0.04em;
+      line-height: 1.04; color: var(--text);
+      margin-bottom: 1.1rem;
+    }
+    #hs2 .hs-eyebrow { color: #ff375f; }
+    #hs3 .hs-eyebrow { color: var(--accent2); }
+    .hs-sub {
+      font-size: clamp(1rem, 2.2vw, 1.4rem);
+      color: var(--muted); font-weight: 400;
+      max-width: 600px; margin: 0 auto 2rem;
+      line-height: 1.6;
+    }
+    .hs-links { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; }
+    .hs-link {
+      font-size: 1rem; color: var(--accent); text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.2rem;
+      transition: gap 0.2s;
+    }
+    .hs-link:hover { gap: 0.45rem; }
+    .hs-link::after { content: ' ›'; }
+    #hs2 .hs-link { color: #ff375f; }
+    #hs3 .hs-link { color: var(--accent2); }
+
+    #scroll-dots {
+      position: fixed; right: 1.2rem; top: 50%;
+      transform: translateY(-50%);
+      z-index: 100; display: flex; flex-direction: column; gap: 8px;
+      transition: opacity 0.4s;
+    }
+    .sdot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+      cursor: pointer; border: none; padding: 0;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .sdot.active { background: #fff; transform: scale(1.5); }
+
+    /* ────────────────────────────────
+       OLD HERO (now a bento tile below scroll hero)
+    ──────────────────────────────── */
+    .hero {
+      background: var(--bg3);
+      padding: 120px 6% 100px;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(41,151,255,0.08) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 860px; margin: 0 auto;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .hero-text { text-align: center; }
+    .hero-eyebrow {
+      font-size: 0.85rem; font-weight: 500;
+      color: var(--accent); margin-bottom: 0.6rem;
+      letter-spacing: 0;
+    }
+    .hero-title {
+      font-size: clamp(2.8rem, 7vw, 6rem); font-weight: 700;
+      letter-spacing: -0.04em; line-height: 1.06;
+      margin-bottom: 1.2rem; color: var(--text);
+    }
+    .hero-title .line2 { color: var(--muted); }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.25rem); color: var(--muted);
+      max-width: 540px; line-height: 1.7; margin: 0 auto 2rem;
+    }
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+      padding: 0.65rem 1.6rem; border-radius: 980px;
+      font-weight: 400; font-size: 0.95rem; text-decoration: none;
+      transition: opacity 0.2s; display: inline-block;
+      letter-spacing: 0;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-outline {
+      background: transparent; color: var(--accent);
+      border: 1px solid rgba(41,151,255,0.5);
+      padding: 0.65rem 1.6rem; border-radius: 980px;
+      font-weight: 400; font-size: 0.95rem; text-decoration: none;
+      transition: all 0.2s; display: inline-block;
+    }
+    .btn-outline:hover { background: rgba(41,151,255,0.1); }
+    .hero-stats {
+      display: flex; gap: 1px; margin-top: 4rem;
+      background: var(--border); border: 1px solid var(--border);
+      border-radius: 18px; overflow: hidden;
+      width: 100%;
+    }
+    .stat-card {
+      background: var(--bg2); flex: 1;
+      padding: 2rem 1.5rem; text-align: center;
+      transition: background 0.2s;
+    }
+    .stat-card:hover { background: var(--bg4); }
+    .stat-num {
+      font-size: 2.8rem; font-weight: 700;
+      letter-spacing: -0.04em; line-height: 1;
+      margin-bottom: 0.3rem; color: var(--text);
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); }
+
+    /* ────────────────────────────────
+       SECTIONS  (Apple: big padding, centred header)
+    ──────────────────────────────── */
+    section { padding: 100px 6%; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-label {
+      font-size: 0.85rem; font-weight: 500;
+      color: var(--accent); margin-bottom: 0.5rem;
+      display: block; letter-spacing: 0;
+    }
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700;
+      letter-spacing: -0.04em; line-height: 1.1;
+      color: var(--text); margin-bottom: 0.8rem;
+    }
+    .section-sub {
+      font-size: 1.1rem; color: var(--muted);
+      max-width: 520px; margin: 0 auto; line-height: 1.7;
+    }
+    /* hide old inline section-label / section-title that aren't in .section-header */
+    .section-label.fade-up, .section-title.fade-up { text-align: left; }
+
+    /* ────────────────────────────────
+       BENTO GRID  (categories)
+    ──────────────────────────────── */
+    .categories { background: var(--bg); }
+    .categories-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      border-radius: 24px; overflow: hidden;
+    }
+    .cat-card {
+      background: var(--bg3);
+      padding: 3.5rem 3rem 3rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 420px; cursor: pointer;
+      transition: background 0.3s; text-decoration: none; color: inherit;
+      position: relative; overflow: hidden;
+    }
+    .cat-card:hover { background: var(--bg4); }
+    .cat-number {
+      font-size: 0.78rem; color: var(--muted2); font-weight: 500;
+      letter-spacing: 0.05em; margin-bottom: 1.2rem;
+    }
+    .cat-title {
+      font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 700;
+      letter-spacing: -0.04em; margin-bottom: 0.8rem;
+      color: var(--text);
+    }
+    .cat-desc { color: var(--muted); font-size: 0.95rem; line-height: 1.6; max-width: 320px; }
+    .cat-cta {
+      margin-top: 2.5rem; display: inline-flex; align-items: center;
+      gap: 0.25rem; font-size: 0.95rem; font-weight: 400; color: var(--accent);
+      text-decoration: none;
+    }
+    .cat-cta::after { content: ' ›'; transition: margin 0.2s; }
+    .cat-card:hover .cat-cta::after { margin-left: 3px; }
+
+    /* ────────────────────────────────
+       PRODUCTS
+    ──────────────────────────────── */
+    .products { background: var(--bg2); }
+    .tabs {
+      display: flex; gap: 2px;
+      background: var(--bg4); border-radius: 980px;
+      padding: 3px; width: fit-content;
+      margin: 2rem auto 2.5rem;
+    }
+    .tab-btn {
+      padding: 0.55rem 1.6rem;
+      background: transparent; border: none;
+      color: var(--muted); font-size: 0.88rem; font-weight: 500;
+      cursor: pointer; border-radius: 980px;
+      transition: all 0.2s; font-family: inherit;
+      letter-spacing: 0;
+    }
+    .tab-btn.active { background: var(--bg3); color: var(--text); }
+    .tab-btn:not(.active):hover { color: var(--text); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .products-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 2px;
+      border-radius: 24px; overflow: hidden;
+    }
+    .product-card {
+      background: var(--bg3); padding: 2rem 1.2rem 1.5rem;
+      display: flex; flex-direction: column; align-items: center;
+      cursor: pointer;
+      transition: background 0.2s;
+      position: relative; color: inherit; text-align: center;
+    }
+    .product-card:hover { background: var(--bg4); }
+    .product-img-wrap {
+      width: 130px; height: 130px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.2rem;
+    }
+    .product-img-wrap img {
+      max-width: 100%; max-height: 100%; object-fit: contain;
+      transition: transform 0.3s cubic-bezier(0.16,1,0.3,1);
+    }
+    .product-card:hover .product-img-wrap img { transform: scale(1.05) translateY(-4px); }
+    .product-model { font-size: 0.72rem; color: var(--muted2); letter-spacing: 0.04em; font-weight: 500; text-transform: uppercase; margin-bottom: 0.25rem; }
+    .product-name { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.5rem; line-height: 1.3; color: var(--text); }
+    .product-price { font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: 0.15rem; }
+    .product-moq { font-size: 0.75rem; color: var(--muted); margin-bottom: 1rem; }
+    .product-btn {
+      display: inline-block;
+      padding: 0.45rem 1.2rem;
+      background: transparent;
+      border: 1px solid var(--border2);
+      color: var(--accent); font-size: 0.8rem; font-weight: 400;
+      border-radius: 980px; cursor: pointer; font-family: inherit;
+      transition: all 0.2s; text-align: center;
+      letter-spacing: 0;
+    }
+    .product-card:hover .product-btn { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* ────────────────────────────────
+       WHY US  (bento 3-col)
+    ──────────────────────────────── */
+    .whyus { background: var(--bg); }
+    .features-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2px; border-radius: 24px; overflow: hidden;
+    }
+    .feature-card {
+      background: var(--bg3); padding: 2.5rem 2rem;
+      transition: background 0.3s;
+    }
+    .feature-card:hover { background: var(--bg4); }
+    .feature-icon { font-size: 1.5rem; margin-bottom: 1.2rem; display: block; }
+    .feature-title { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.5rem; letter-spacing: -0.01em; }
+    .feature-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+
+    /* ────────────────────────────────
+       PROCESS  (numbered, horizontal)
+    ──────────────────────────────── */
+    .process { background: var(--bg2); }
+    .process-steps {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 2px; border-radius: 24px; overflow: hidden;
+    }
+    .step { background: var(--bg3); padding: 2.5rem 2rem; }
+    .step:hover { background: var(--bg4); }
+    .step-num {
+      font-size: 3rem; font-weight: 700; letter-spacing: -0.05em;
+      color: rgba(255,255,255,0.07); line-height: 1; margin-bottom: 1.2rem;
+    }
+    .step-title { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.5rem; letter-spacing: -0.01em; }
+    .step-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+
+    /* ────────────────────────────────
+       CONTACT CTA
+    ──────────────────────────────── */
+    .contact-cta {
+      background: var(--bg3);
+      text-align: center;
+    }
+    .contact-cta .section-inner { display: flex; flex-direction: column; align-items: center; }
+    .cta-title {
+      font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 700;
+      letter-spacing: -0.04em; line-height: 1.05;
+      margin-bottom: 0.8rem; color: var(--text);
+    }
+    .cta-sub { font-size: 1.1rem; color: var(--muted); margin-bottom: 2.5rem; max-width: 440px; }
+    .cta-buttons { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; margin-bottom: 4rem; }
+    .btn-wa {
+      background: var(--wa); color: #fff;
+      padding: 0.65rem 1.6rem; border-radius: 980px;
+      font-weight: 400; font-size: 0.95rem; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      transition: opacity 0.2s;
+    }
+    .btn-wa:hover { opacity: 0.85; }
+    .contact-details {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      border-radius: 18px; overflow: hidden;
+      width: 100%; max-width: 660px;
+    }
+    .contact-item { background: var(--bg2); padding: 1.8rem 1.5rem; text-align: center; }
+    .contact-item-label {
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em;
+      color: var(--muted2); text-transform: uppercase; margin-bottom: 0.4rem;
+    }
+    .contact-item-val { font-size: 0.92rem; font-weight: 500; color: var(--text); }
+
+    /* ────────────────────────────────
+       FOOTER
+    ──────────────────────────────── */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 6%;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .footer-logo { font-size: 0.85rem; font-weight: 600; letter-spacing: -0.01em; color: var(--muted); }
+    .footer-logo span { color: var(--accent); }
+    .footer-copy { font-size: 0.78rem; color: var(--muted2); }
+
+    /* ────────────────────────────────
+       FLOATING WA
+    ──────────────────────────────── */
+    .wa-float {
+      position: fixed; bottom: 1.8rem; right: 1.8rem; z-index: 999;
+      width: 52px; height: 52px; border-radius: 50%;
+      background: #25D366;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4); text-decoration: none;
+      transition: transform 0.2s;
+    }
+    .wa-float:hover { transform: scale(1.08); }
+    .wa-float svg { width: 26px; height: 26px; fill: #fff; }
+
+    /* ────────────────────────────────
+       MODAL
+    ──────────────────────────────── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 2000;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      align-items: center; justify-content: center; padding: 2rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #1c1c1e;
+      border: 1px solid var(--border2);
+      border-radius: 20px; max-width: 720px; width: 100%;
+      display: flex; overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.8);
+      animation: modal-in 0.25s cubic-bezier(0.16,1,0.3,1);
+      max-height: 90vh; overflow-y: auto;
+    }
+    @keyframes modal-in {
+      from { opacity: 0; transform: scale(0.95) translateY(16px); }
+      to   { opacity: 1; transform: none; }
+    }
+    .modal-img-side {
+      flex: 0 0 260px; background: #2c2c2e;
+      display: flex; align-items: center; justify-content: center;
+      padding: 2.5rem; border-right: 1px solid var(--border);
+    }
+    .modal-img-side img {
+      max-width: 180px; max-height: 220px; object-fit: contain;
+    }
+    .modal-content { flex: 1; padding: 2.5rem; display: flex; flex-direction: column; }
+    .modal-close {
+      align-self: flex-end; background: rgba(255,255,255,0.08);
+      border: none; color: var(--muted); width: 28px; height: 28px;
+      border-radius: 50%; cursor: pointer; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s; font-family: inherit;
+      margin-bottom: 1.5rem; flex-shrink: 0;
+    }
+    .modal-close:hover { background: rgba(255,255,255,0.16); color: var(--text); }
+    .modal-badge {
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em;
+      color: var(--accent); text-transform: uppercase; margin-bottom: 0.4rem;
+    }
+    .modal-name { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 0.4rem; }
+    .modal-desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.5rem; line-height: 1.65; }
+    .modal-specs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+      background: var(--border); border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden; margin-bottom: 1.8rem;
+    }
+    .spec-item { background: #2c2c2e; padding: 0.85rem 1rem; }
+    .spec-label { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.06em; color: var(--muted2); text-transform: uppercase; margin-bottom: 0.2rem; }
+    .spec-val { font-size: 0.9rem; font-weight: 500; color: var(--text); }
+    .modal-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .modal-wa {
+      flex: 1; background: var(--wa); color: #fff;
+      padding: 0.7rem 1.2rem; border-radius: 980px;
+      font-weight: 400; font-size: 0.88rem; text-decoration: none;
+      text-align: center; transition: opacity 0.2s;
+      display: flex; align-items: center; justify-content: center; gap: 0.4rem;
+    }
+    .modal-wa:hover { opacity: 0.85; }
+    .modal-catalog {
+      flex: 1; background: transparent; color: var(--accent);
+      border: 1px solid rgba(41,151,255,0.4);
+      padding: 0.7rem 1.2rem; border-radius: 980px;
+      font-weight: 400; font-size: 0.88rem; text-decoration: none;
+      text-align: center; transition: all 0.2s;
+    }
+    .modal-catalog:hover { background: rgba(41,151,255,0.1); }
+
+    /* ────────────────────────────────
+       RESPONSIVE
+    ──────────────────────────────── */
+    @media (max-width: 900px) {
+      .categories-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-steps { grid-template-columns: repeat(2, 1fr); }
+      .contact-details { grid-template-columns: 1fr; }
+      .modal-box { flex-direction: column; }
+      .modal-img-side { flex: none; border-right: none; border-bottom: 1px solid var(--border); }
+      .hero-stats { flex-direction: row; flex-wrap: wrap; }
+      .stat-card { min-width: 140px; flex: 1; }
+    }
+    @media (max-width: 640px) {
+      nav { height: 44px; }
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+      section { padding: 70px 5%; }
+      .hero { padding: 90px 5% 70px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+      .modal-specs { grid-template-columns: 1fr; }
+      .hs-title { letter-spacing: -0.03em; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-content { padding: 0 16px; }
+      .hs-cta-catalog { display: block; margin-left: 0; margin-top: 0.75rem; width: fit-content; }
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- SCROLL DOTS -->
+  <div id="scroll-dots">
+    <button class="sdot active" onclick="scrollToSection(0)"></button>
+    <button class="sdot" onclick="scrollToSection(1)"></button>
+    <button class="sdot" onclick="scrollToSection(2)"></button>
+  </div>
+
+  <!-- HERO WRAPPER -->
+  <div id="hero-wrapper">
+    <section class="hs" id="hs1">
+      <div class="hero-content">
+        <p class="hs-eyebrow">Factory Direct · Wholesale · OEM</p>
+        <h2 class="hs-title">Break Boundaries.</h2>
+        <p class="hs-sub">Factory-direct self-defense wholesale. 43 models, 500+ global partners.</p>
+        <div class="hs-links">
+          <a class="hs-link" href="#products">Browse Products</a>
+          <a class="hs-link" href="https://wa.me/8618633471613?text=Hi%2C%20I'm%20interested%20in%20wholesale%20pricing%20for%20your%20products." target="_blank">WhatsApp Us</a>
+        </div>
+      </div>
+    </section>
+    <section class="hs" id="hs2">
+      <div class="hero-content">
+        <p class="hs-eyebrow">From $0.70 per unit</p>
+        <h2 class="hs-title">Laser Focused.</h2>
+        <p class="hs-sub">43 stun gun models. 20 pepper spray variants. Low MOQ, competitive pricing.</p>
+        <div class="hs-links">
+          <a class="hs-link" href="#categories">See Categories</a>
+        </div>
+      </div>
+    </section>
+    <section class="hs" id="hs3">
+      <div class="hero-content">
+        <p class="hs-eyebrow">500+ Partners Worldwide</p>
+        <h2 class="hs-title">Explore More.</h2>
+        <p class="hs-sub">Ready to partner? Chat with us directly on WhatsApp or browse our full catalog.</p>
+        <div class="hs-links">
+          <a class="hs-link" href="https://wa.me/8618633471613?text=Hi%2C%20I'm%20interested%20in%20wholesale%20pricing%20for%20your%20products." target="_blank">Chat on WhatsApp</a>
+          <a class="hs-link" href="#products">View Catalog</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-logo" href="#">Shield<span>Force</span></a>
+      <ul class="nav-links">
+        <li><a href="#products">Products</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#whyus">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="nav-cta" href="https://wa.me/8618633471613?text=Hi%2C%20I'm%20interested%20in%20wholesale%20pricing%20for%20your%20products." target="_blank">WhatsApp</a>
+      <div class="nav-hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#products" onclick="toggleMenu()">Products</a>
+    <a href="#whyus" onclick="toggleMenu()">About</a>
+    <a href="#contact" onclick="toggleMenu()">Contact</a>
+    <a href="https://wa.me/8618633471613?text=Hi%2C%20I'm%20interested%20in%20wholesale%20pricing%20for%20your%20products." target="_blank" style="color:var(--wa);">WhatsApp Us →</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-text fade-up">
+        <p class="hero-eyebrow">Wholesale · OEM · Factory Direct</p>
+        <h1 class="hero-title">
+          Factory-Direct<br>
+          <span class="line2">Self-Defense.</span>
+        </h1>
+        <p class="hero-sub">Stun guns and pepper sprays manufactured at source. Low MOQ, competitive pricing, reliable supply for B2B buyers worldwide.</p>
+        <div class="hero-buttons">
+          <a href="#products" class="btn-primary">Browse Products</a>
+          <a href="https://wa.me/8618633471613?text=Hi%2C%20I'm%20interested%20in%20wholesale%20pricing%20for%20your%20products." target="_blank" class="btn-outline">WhatsApp Us</a>
+        </div>
+      </div>
+      <div class="hero-stats fade-up" style="transition-delay:0.15s">
+        <div class="stat-card">
+          <div class="stat-num" data-target="43">0</div>
+          <div class="stat-label">Stun Gun Models</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" data-target="500">0</div>
+          <div class="stat-label">Global Partners</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">$0.70</div>
+          <div class="stat-label">Starting Price</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories" id="categories">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <span class="section-label">Product Lines</span>
+        <h2 class="section-title">Two Categories.<br>Endless SKUs.</h2>
+      </div>
+      <div class="categories-grid fade-up" style="transition-delay:0.1s">
+        <a class="cat-card" href="#products" onclick="switchTab('stun')">
+          <div>
+            <p class="cat-number">01</p>
+            <h3 class="cat-title">Stun Guns</h3>
+            <p class="cat-desc">43 models from compact keychain units to tactical batons. From $2.20/unit with MOQ 20–200.</p>
+          </div>
+          <span class="cat-cta">View All Models</span>
+        </a>
+        <a class="cat-card" href="#products" onclick="switchTab('pepper')">
+          <div>
+            <p class="cat-number">02</p>
+            <h3 class="cat-title">Pepper Spray</h3>
+            <p class="cat-desc">20 variants including concealed lipstick, tactical, and police-grade formulas. From $0.70/unit.</p>
+          </div>
+          <span class="cat-cta">View All Models</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="products">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <span class="section-label">Full Catalog</span>
+        <h2 class="section-title">63 Products.<br>Ready to Ship.</h2>
+        <p class="section-sub">Click any product to view details. Custom branding and OEM available on all models.</p>
+      </div>
+      <div class="tabs fade-up" style="transition-delay:0.1s">
+        <button class="tab-btn active" onclick="switchTab('stun')">Stun Guns (43)</button>
+        <button class="tab-btn" onclick="switchTab('pepper')">Pepper Spray (20)</button>
+      </div>
+
+      <!-- Stun Guns -->
+      <div class="tab-panel active" id="tab-stun">
+        <div class="products-grid">
+          <div class="product-card" onclick="openModal('JW-02')"><div class="product-img-wrap"><img src="images/JW-02.png" alt="JW-02" /></div><p class="product-model">JW-02</p><p class="product-name">Mini Pocket Stun Gun</p><p class="product-price">$2.50</p><p class="product-moq">MOQ: 100 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-03')"><div class="product-img-wrap"><img src="images/JW-03.png" alt="JW-03" /></div><p class="product-model">JW-03</p><p class="product-name">Slim Pocket Stun Gun</p><p class="product-price">$2.60</p><p class="product-moq">MOQ: 100 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-05')"><div class="product-img-wrap"><img src="images/JW-05.png" alt="JW-05" /></div><p class="product-model">JW-05</p><p class="product-name">Compact Stun Gun</p><p class="product-price">$2.50</p><p class="product-moq">MOQ: 100 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-07')"><div class="product-img-wrap"><img src="images/JW-07.png" alt="JW-07" /></div><p class="product-model">JW-07</p><p class="product-name">Compact Stun Gun</p><p class="product-price">$2.80</p><p class="product-moq">MOQ: 100 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-09')"><div class="product-img-wrap"><img src="images/JW-09.png" alt="JW-09" /></div><p class="product-model">JW-09</p><p class="product-name">Pocket Stun Gun Pro</p><p class="product-price">$3.00</p><p class="product-moq">MOQ: 100 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-009')"><div class="product-img-wrap"><img src="images/JW-009.png" alt="JW-009" /></div><p class="product-model">JW-009</p><p class="product-name">Ultra-Compact Stun Gun</p><p class="product-price">$2.40</p><p class="product-moq">MOQ: 100 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('CW-1')"><div class="product-img-wrap"><img src="images/CW-1.png" alt="CW-1" /></div><p class="product-model">CW-1</p><p class="product-name">Mini Keychain Stun Gun</p><p class="product-price">$2.20</p><p class="product-moq">MOQ: 200 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('BA-1507')"><div class="product-img-wrap"><img src="images/BA-1507.png" alt="BA-1507" /></div><p class="product-model">BA-1507</p><p class="product-name">Compact Stun Gun</p><p class="product-price">$2.80</p><p class="product-moq">MOQ: 100 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('W-008')"><div class="product-img-wrap"><img src="images/W-008.png" alt="W-008" /></div><p class="product-model">W-008</p><p class="product-name">Wide-Body Stun Gun</p><p class="product-price">$3.80</p><p class="product-moq">MOQ: 100 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-10')"><div class="product-img-wrap"><img src="images/JW-10.png" alt="JW-10" /></div><p class="product-model">JW-10</p><p class="product-name">Standard Stun Gun</p><p class="product-price">$3.20</p><p class="product-moq">MOQ: 50 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-11')"><div class="product-img-wrap"><img src="images/JW-11.png" alt="JW-11" /></div><p class="product-model">JW-11</p><p class="product-name">High-Voltage Stun Gun</p><p class="product-price">$3.50</p><p class="product-moq">MOQ: 50 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-102')"><div class="product-img-wrap"><img src="images/JW-102.png" alt="JW-102" /></div><p class="product-model">JW-102</p><p class="product-name">Dual-Mode Stun Gun</p><p class="product-price">$3.80</p><p class="product-moq">MOQ: 50 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-288')"><div class="product-img-wrap"><img src="images/JW-288.png" alt="JW-288" /></div><p class="product-model">JW-288</p><p class="product-name">Flashlight Stun Gun</p><p class="product-price">$3.50</p><p class="product-moq">MOQ: 100 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-309')"><div class="product-img-wrap"><img src="images/JW-309.png" alt="JW-309" /></div><p class="product-model">JW-309</p><p class="product-name">Palm Grip Stun Gun</p><p class="product-price">$3.80</p><p class="product-moq">MOQ: 100 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-K59')"><div class="product-img-wrap"><img src="images/JW-K59.png" alt="JW-K59" /></div><p class="product-model">JW-K59</p><p class="product-name">Keychain Stun Gun</p><p class="product-price">$3.20</p><p class="product-moq">MOQ: 100 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-K98')"><div class="product-img-wrap"><img src="images/JW-K98.png" alt="JW-K98" /></div><p class="product-model">JW-K98</p><p class="product-name">Mini Keychain Stun Gun</p><p class="product-price">$3.50</p><p class="product-moq">MOQ: 100 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-1101')"><div class="product-img-wrap"><img src="images/JW-1101.png" alt="JW-1101" /></div><p class="product-model">JW-1101</p><p class="product-name">Multi-Function Stun Gun</p><p class="product-price">$4.20</p><p class="product-moq">MOQ: 50 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-1108')"><div class="product-img-wrap"><img src="images/JW-1108.png" alt="JW-1108" /></div><p class="product-model">JW-1108</p><p class="product-name">Tactical Stun Gun</p><p class="product-price">$4.50</p><p class="product-moq">MOQ: 50 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-1188')"><div class="product-img-wrap"><img src="images/JW-1188.png" alt="JW-1188" /></div><p class="product-model">JW-1188</p><p class="product-name">Heavy-Duty Stun Gun</p><p class="product-price">$4.80</p><p class="product-moq">MOQ: 50 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-1202')"><div class="product-img-wrap"><img src="images/JW-1202.png" alt="JW-1202" /></div><p class="product-model">JW-1202</p><p class="product-name">LED Flashlight Stun Gun</p><p class="product-price">$4.20</p><p class="product-moq">MOQ: 50 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-1321')"><div class="product-img-wrap"><img src="images/JW-1321.png" alt="JW-1321" /></div><p class="product-model">JW-1321</p><p class="product-name">Rechargeable Stun Gun</p><p class="product-price">$4.50</p><p class="product-moq">MOQ: 50 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-1502')"><div class="product-img-wrap"><img src="images/JW-1502.png" alt="JW-1502" /></div><p class="product-model">JW-1502</p><p class="product-name">Tactical Stun Gun</p><p class="product-price">$5.00</p><p class="product-moq">MOQ: 50 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-2021')"><div class="product-img-wrap"><img src="images/JW-2021.png" alt="JW-2021" /></div><p class="product-model">JW-2021</p><p class="product-name">Rechargeable Stun Gun</p><p class="product-price">$3.80</p><p class="product-moq">MOQ: 50 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-2022')"><div class="product-img-wrap"><img src="images/JW-2022.png" alt="JW-2022" /></div><p class="product-model">JW-2022</p><p class="product-name">USB Rechargeable Stun Gun</p><p class="product-price">$4.20</p><p class="product-moq">MOQ: 50 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-709')"><div class="product-img-wrap"><img src="images/JW-709.png" alt="JW-709" /></div><p class="product-model">JW-709</p><p class="product-name">High-Power Stun Gun</p><p class="product-price">$4.50</p><p class="product-moq">MOQ: 50 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-800')"><div class="product-img-wrap"><img src="images/JW-800.png" alt="JW-800" /></div><p class="product-model">JW-800</p><p class="product-name">Super Stun Gun</p><p class="product-price">$5.50</p><p class="product-moq">MOQ: 50 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-806')"><div class="product-img-wrap"><img src="images/JW-806.png" alt="JW-806" /></div><p class="product-model">JW-806</p><p class="product-name">Heavy-Duty Stun Gun</p><p class="product-price">$5.80</p><p class="product-moq">MOQ: 50 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-8810')"><div class="product-img-wrap"><img src="images/JW-8810.png" alt="JW-8810" /></div><p class="product-model">JW-8810</p><p class="product-name">Mega-Power Stun Gun</p><p class="product-price">$6.50</p><p class="product-moq">MOQ: 50 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-905')"><div class="product-img-wrap"><img src="images/JW-905.png" alt="JW-905" /></div><p class="product-model">JW-905</p><p class="product-name">Large Capacity Stun Gun</p><p class="product-price">$5.50</p><p class="product-moq">MOQ: 50 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-910A')"><div class="product-img-wrap"><img src="images/JW-910A.png" alt="JW-910A" /></div><p class="product-model">JW-910A</p><p class="product-name">High-Output Stun Gun</p><p class="product-price">$5.80</p><p class="product-moq">MOQ: 50 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-928')"><div class="product-img-wrap"><img src="images/JW-928.png" alt="JW-928" /></div><p class="product-model">JW-928</p><p class="product-name">Dual-Shock Stun Gun</p><p class="product-price">$5.50</p><p class="product-moq">MOQ: 50 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-9005')"><div class="product-img-wrap"><img src="images/JW-9005.png" alt="JW-9005" /></div><p class="product-model">JW-9005</p><p class="product-name">Professional Stun Gun</p><p class="product-price">$6.80</p><p class="product-moq">MOQ: 50 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-X8')"><div class="product-img-wrap"><img src="images/JW-X8.png" alt="JW-X8" /></div><p class="product-model">JW-X8</p><p class="product-name">X-Series Stun Gun</p><p class="product-price">$4.80</p><p class="product-moq">MOQ: 50 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-X10')"><div class="product-img-wrap"><img src="images/JW-X10.png" alt="JW-X10" /></div><p class="product-model">JW-X10</p><p class="product-name">X-Series Pro Stun Gun</p><p class="product-price">$5.50</p><p class="product-moq">MOQ: 50 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-PRO')"><div class="product-img-wrap"><img src="images/JW-PRO.png" alt="JW-PRO" /></div><p class="product-model">JW-PRO</p><p class="product-name">Pro Series Stun Gun</p><p class="product-price">$9.50</p><p class="product-moq">MOQ: 20 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-1701')"><div class="product-img-wrap"><img src="images/JW-1701.png" alt="JW-1701" /></div><p class="product-model">JW-1701</p><p class="product-name">Stun Baton</p><p class="product-price">$7.50</p><p class="product-moq">MOQ: 20 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-1705')"><div class="product-img-wrap"><img src="images/JW-1705.png" alt="JW-1705" /></div><p class="product-model">JW-1705</p><p class="product-name">Pro Stun Baton</p><p class="product-price">$8.50</p><p class="product-moq">MOQ: 20 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-1901')"><div class="product-img-wrap"><img src="images/JW-1901.png" alt="JW-1901" /></div><p class="product-model">JW-1901</p><p class="product-name">Expandable Stun Baton</p><p class="product-price">$9.00</p><p class="product-moq">MOQ: 20 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-6618')"><div class="product-img-wrap"><img src="images/JW-6618.png" alt="JW-6618" /></div><p class="product-model">JW-6618</p><p class="product-name">Flashlight Stun Baton</p><p class="product-price">$6.80</p><p class="product-moq">MOQ: 50 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-6800')"><div class="product-img-wrap"><img src="images/JW-6800.png" alt="JW-6800" /></div><p class="product-model">JW-6800</p><p class="product-name">Tactical Flashlight Stun Gun</p><p class="product-price">$7.50</p><p class="product-moq">MOQ: 20 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JW-T10')"><div class="product-img-wrap"><img src="images/JW-T10.png" alt="JW-T10" /></div><p class="product-model">JW-T10</p><p class="product-name">Tactical Stun Baton</p><p class="product-price">$11.00</p><p class="product-moq">MOQ: 20 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('TDS-1806')"><div class="product-img-wrap"><img src="images/TDS-1806.png" alt="TDS-1806" /></div><p class="product-model">TDS-1806</p><p class="product-name">Stun Baton</p><p class="product-price">$8.00</p><p class="product-moq">MOQ: 20 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('TDS-1903')"><div class="product-img-wrap"><img src="images/TDS-1903.png" alt="TDS-1903" /></div><p class="product-model">TDS-1903</p><p class="product-name">Tactical Stun Baton</p><p class="product-price">$9.50</p><p class="product-moq">MOQ: 20 pcs</p><span class="product-btn">View Details</span></div>
+        </div>
+      </div>
+
+      <!-- Pepper Spray -->
+      <div class="tab-panel" id="tab-pepper">
+        <div class="products-grid">
+          <div class="product-card" onclick="openModal('Palm')"><div class="product-img-wrap"><img src="images/Palm Pepper Spray.png" alt="Palm" /></div><p class="product-model">Palm</p><p class="product-name">Palm Mini Pepper Spray</p><p class="product-price">$0.70</p><p class="product-moq">MOQ: 200 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('Standard')"><div class="product-img-wrap"><img src="images/Pepper Spray.png" alt="Standard" /></div><p class="product-model">Standard</p><p class="product-name">Standard Pepper Spray</p><p class="product-price">$0.80</p><p class="product-moq">MOQ: 200 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('CS')"><div class="product-img-wrap"><img src="images/CS Pepper Spray.png" alt="CS" /></div><p class="product-model">CS</p><p class="product-name">CS Formula Pepper Spray</p><p class="product-price">$0.90</p><p class="product-moq">MOQ: 200 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('JA')"><div class="product-img-wrap"><img src="images/JA Pepper Spray.png" alt="JA" /></div><p class="product-model">JA</p><p class="product-name">JA Series Pepper Spray</p><p class="product-price">$0.90</p><p class="product-moq">MOQ: 200 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('Guard')"><div class="product-img-wrap"><img src="images/Guard Pepper Spray.png" alt="Guard" /></div><p class="product-model">Guard</p><p class="product-name">Guard Pepper Spray</p><p class="product-price">$1.00</p><p class="product-moq">MOQ: 200 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('Lipstick')"><div class="product-img-wrap"><img src="images/Lipstick Pepper Spray.png" alt="Lipstick" /></div><p class="product-model">Lipstick</p><p class="product-name">Lipstick Concealed Pepper Spray</p><p class="product-price">$1.20</p><p class="product-moq">MOQ: 200 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('Butterfly')"><div class="product-img-wrap"><img src="images/BUTTERFLY Pepper Spray.png" alt="Butterfly" /></div><p class="product-model">Butterfly</p><p class="product-name">Butterfly Design Pepper Spray</p><p class="product-price">$1.20</p><p class="product-moq">MOQ: 200 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('ForeverLove')"><div class="product-img-wrap"><img src="images/Forever love Pepper Spray.png" alt="Forever Love" /></div><p class="product-model">Forever Love</p><p class="product-name">Forever Love Pepper Spray</p><p class="product-price">$1.20</p><p class="product-moq">MOQ: 200 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('PS-17')"><div class="product-img-wrap"><img src="images/Pepper Spray17.png" alt="PS-17" /></div><p class="product-model">PS-17</p><p class="product-name">Pepper Spray Model 17</p><p class="product-price">$1.00</p><p class="product-moq">MOQ: 200 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('PS-18')"><div class="product-img-wrap"><img src="images/Pepper Spray18.png" alt="PS-18" /></div><p class="product-model">PS-18</p><p class="product-name">Pepper Spray Model 18</p><p class="product-price">$1.20</p><p class="product-moq">MOQ: 200 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('007PS')"><div class="product-img-wrap"><img src="images/007PS Pepper Spray.png" alt="007PS" /></div><p class="product-model">007PS</p><p class="product-name">007 Series Pepper Spray</p><p class="product-price">$1.50</p><p class="product-moq">MOQ: 100 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('KO')"><div class="product-img-wrap"><img src="images/KO Pepper Spray.png" alt="KO" /></div><p class="product-model">KO</p><p class="product-name">KO Pepper Spray</p><p class="product-price">$1.50</p><p class="product-moq">MOQ: 100 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('PS-19')"><div class="product-img-wrap"><img src="images/Pepper Spray19.png" alt="PS-19" /></div><p class="product-model">PS-19</p><p class="product-name">Pepper Spray Model 19</p><p class="product-price">$1.50</p><p class="product-moq">MOQ: 100 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('PS-20')"><div class="product-img-wrap"><img src="images/Pepper Spray20.png" alt="PS-20" /></div><p class="product-model">PS-20</p><p class="product-name">Pepper Spray Model 20</p><p class="product-price">$1.80</p><p class="product-moq">MOQ: 100 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('BodyGuard')"><div class="product-img-wrap"><img src="images/BODY-GUARD Pepper Spray.png" alt="Body Guard" /></div><p class="product-model">Body Guard</p><p class="product-name">Body Guard Pepper Spray</p><p class="product-price">$1.80</p><p class="product-moq">MOQ: 100 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('NATO')"><div class="product-img-wrap"><img src="images/NATO Pepper Spray.png" alt="NATO" /></div><p class="product-model">NATO</p><p class="product-name">NATO Formula Pepper Spray</p><p class="product-price">$1.80</p><p class="product-moq">MOQ: 100 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('PS-21')"><div class="product-img-wrap"><img src="images/Pepper Spray21.png" alt="PS-21" /></div><p class="product-model">PS-21</p><p class="product-name">Pepper Spray Model 21</p><p class="product-price">$2.00</p><p class="product-moq">MOQ: 100 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('Police')"><div class="product-img-wrap"><img src="images/Police Pepper Spray.png" alt="Police" /></div><p class="product-model">Police</p><p class="product-name">Police Grade Pepper Spray</p><p class="product-price">$2.20</p><p class="product-moq">MOQ: 100 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('Kratos')"><div class="product-img-wrap"><img src="images/KRATOS Pepper Spray.png" alt="Kratos" /></div><p class="product-model">Kratos</p><p class="product-name">Kratos Tactical Pepper Spray</p><p class="product-price">$2.50</p><p class="product-moq">MOQ: 100 pcs</p><span class="product-btn">View Details</span></div>
+          <div class="product-card" onclick="openModal('Takedown')"><div class="product-img-wrap"><img src="images/TAKEDOWN Pepper Spray.png" alt="Takedown" /></div><p class="product-model">Takedown</p><p class="product-name">Takedown Tactical Pepper Spray</p><p class="product-price">$3.50</p><p class="product-moq">MOQ: 50 pcs</p><span class="product-btn">View Details</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="whyus" id="whyus">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <span class="section-label">Why ShieldForce</span>
+        <h2 class="section-title">Built for<br>Wholesale Buyers.</h2>
+      </div>
+      <div class="features-grid fade-up" style="transition-delay:0.1s">
+        <div class="feature-card"><span class="feature-icon">⚡</span><h3 class="feature-title">Factory Direct</h3><p class="feature-desc">No middlemen. Buy direct from the manufacturer and maximize your margin on every order.</p></div>
+        <div class="feature-card"><span class="feature-icon">📦</span><h3 class="feature-title">Low MOQ</h3><p class="feature-desc">Start from as few as 20 units. Test new products without committing to large inventory.</p></div>
+        <div class="feature-card"><span class="feature-icon">🎨</span><h3 class="feature-title">OEM / Custom Branding</h3><p class="feature-desc">Private label services available. Your logo, your colors, your packaging — no problem.</p></div>
+        <div class="feature-card"><span class="feature-icon">🌍</span><h3 class="feature-title">Global Shipping</h3><p class="feature-desc">500+ partners across Europe, North America, Southeast Asia, and beyond.</p></div>
+        <div class="feature-card"><span class="feature-icon">✅</span><h3 class="feature-title">Quality Certified</h3><p class="feature-desc">CE/FCC/RoHS compliant. Rigorous QC before every shipment leaves our facility.</p></div>
+        <div class="feature-card"><span class="feature-icon">💬</span><h3 class="feature-title">Fast Response</h3><p class="feature-desc">WhatsApp-direct contact with our sales team. Quotes within hours, not days.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <span class="section-label">How It Works</span>
+        <h2 class="section-title">Order in<br>4 Simple Steps.</h2>
+      </div>
+      <div class="process-steps fade-up" style="transition-delay:0.1s">
+        <div class="step"><div class="step-num">01</div><h3 class="step-title">Contact Us</h3><p class="step-desc">Send us a WhatsApp message with the model(s) you're interested in and your target quantity.</p></div>
+        <div class="step"><div class="step-num">02</div><h3 class="step-title">Get a Quote</h3><p class="step-desc">Receive a detailed price sheet with unit cost, lead time, and shipping options within hours.</p></div>
+        <div class="step"><div class="step-num">03</div><h3 class="step-title">Confirm & Pay</h3><p class="step-desc">Agree on terms and complete payment via T/T or other agreed methods. No surprises.</p></div>
+        <div class="step"><div class="step-num">04</div><h3 class="step-title">We Ship</h3><p class="step-desc">Production and dispatch within the agreed lead time. Tracking provided for every order.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT CTA -->
+  <section class="contact-cta" id="contact">
+    <div class="section-inner">
+      <span class="section-label fade-up">Get in Touch</span>
+      <h2 class="cta-title fade-up">Ready to<br>Start Wholesale?</h2>
+      <p class="cta-sub fade-up">Chat with our team directly on WhatsApp. We respond fast and speak your language.</p>
+      <div class="cta-buttons fade-up">
+        <a class="btn-wa" href="https://wa.me/8618633471613?text=Hi%2C%20I'm%20interested%20in%20wholesale%20pricing%20for%20your%20products." target="_blank">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:20px;height:20px;fill:#fff;flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat on WhatsApp
+        </a>
+        <a class="btn-outline" href="mailto:sales@shieldforce.com">Email Us</a>
+      </div>
+      <div class="contact-details fade-up" style="transition-delay:0.1s">
+        <div class="contact-item"><p class="contact-item-label">WhatsApp</p><p class="contact-item-val">+86 186 3347 1613</p></div>
+        <div class="contact-item"><p class="contact-item-label">Email</p><p class="contact-item-val">sales@shieldforce.com</p></div>
+        <div class="contact-item"><p class="contact-item-label">Response Time</p><p class="contact-item-val">Within 2 hours</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Shield<span>Force</span></div>
+    <p class="footer-copy">© 2026 ShieldForce. Factory-direct self-defense wholesale.</p>
+  </footer>
+
+  <!-- FLOATING WA -->
+  <a class="wa-float" href="https://wa.me/8618633471613?text=Hi%2C%20I'm%20interested%20in%20wholesale%20pricing%20for%20your%20products." target="_blank" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-img-side">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <div class="modal-content">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <p class="modal-badge" id="modalBadge"></p>
+        <h2 class="modal-name" id="modalName"></h2>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-specs" id="modalSpecs"></div>
+        <div class="modal-actions">
+          <a class="modal-wa" id="modalWa" href="#" target="_blank">
+            <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:#fff;flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Inquire on WhatsApp
+          </a>
+          <a class="modal-catalog" id="modalCatalog" href="https://wa.me/8618633471613?text=Hi%2C%20please%20send%20me%20the%20full%20product%20catalog." target="_blank">Get Full Catalog</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── PRODUCT DATA (specs from official quotation sheets) ──
+    const PRODUCTS = {
+      // ── Stun Guns ──
+      'JW-02':   { name:'Mini Pocket Stun Gun',         img:'images/JW-02.png',   price:'$2.50', moq:'100 pcs', cat:'Stun Gun',   specs:{'Output Voltage':'4000 KV','Working Voltage':'4.8V DC','Current':'1.9A','Size':'154×47×30 mm','Weight':'119 g','LED':'Yes','Charging':'Built-in rechargeable','OEM':'Available'} },
+      'JW-03':   { name:'Slim Pocket Stun Gun',          img:'images/JW-03.png',   price:'$2.60', moq:'100 pcs', cat:'Stun Gun',   specs:{'Output Voltage':'300 KV','Input Voltage':'6.0V DC','Current':'≥2.5A','Size':'135×70×32 mm','Weight':'81 g','Material':'ABS','OEM':'Available'} },
+      'JW-05':   { name:'Compact Stun Gun',              img:'images/JW-05.png',   price:'$2.50', moq:'100 pcs', cat:'Stun Gun',   specs:{'Output Voltage':'4000 KV','Input Voltage':'4.8V DC','Current':'≥2.5A','Size':'96×38×23 mm','Weight':'290 g','Material':'ABS','Functions':'Shock + LED + Alarm','OEM':'Available'} },
+      'JW-07':   { name:'Compact Stun Gun',              img:'images/JW-07.png',   price:'$2.80', moq:'100 pcs', cat:'Stun Gun',   specs:{'Output Voltage':'3800 KV','Input Voltage':'3.6V DC','Size':'60×80×28 mm','Weight':'100 g','LED':'180 Lumen','Material':'ABS','OEM':'Available'} },
+      'JW-09':   { name:'Pocket Stun Gun Pro',           img:'images/JW-09.png',   price:'$3.00', moq:'100 pcs', cat:'Stun Gun',   specs:{'Output Voltage':'3800 KV','Input Voltage':'3.6V DC','Size':'105×58×30 mm','Weight':'102.5 g','LED':'150 Lumen','Material':'ABS','OEM':'Available'} },
+      'JW-009':  { name:'Ultra-Compact Stun Gun',        img:'images/JW-009.png',  price:'$2.40', moq:'100 pcs', cat:'Stun Gun',   specs:{'Output Voltage':'8000 KV','Power Supply':'4.8V Rechargeable','Weight':'190 g','Launch Distance':'Within 5 m','Shock Delay':'30 seconds','Penetration':'~1 inch clothing','OEM':'Available'} },
+      'CW-1':    { name:'Mini Keychain Stun Gun',        img:'images/CW-1.png',    price:'$2.20', moq:'200 pcs', cat:'Stun Gun',   specs:{'Output Voltage':'2800 KV','Working Voltage':'4.8V DC','Current Shock':'1.9A','Current Light':'0.8A','Size':'185×55×35 mm','Weight':'179 g','OEM':'Available'} },
+      'BA-1507': { name:'Expandable Stun Baton',         img:'images/BA-1507.png', price:'$2.80', moq:'100 pcs', cat:'Stun Baton', specs:{'Sizes':'16" / 21" / 26"','Price 16"':'$5.50','Price 21"':'$6.88','Price 26"':'$8.20','Type':'Telescopic baton','OEM':'Available'} },
+      'W-008':   { name:'Wide-Body Stun Gun',            img:'images/W-008.png',   price:'$3.80', moq:'100 pcs', cat:'Stun Gun',   specs:{'Output Voltage':'500–700 KV','Working Voltage':'7.2V DC','Current':'≥2.5A','Length':'225 mm','Height':'27 mm','Weight':'140 g','Material':'ABS','OEM':'Available'} },
+      'JW-10':   { name:'Standard Stun Gun',             img:'images/JW-10.png',   price:'$3.20', moq:'50 pcs',  cat:'Stun Gun',   specs:{'Output Voltage':'300 KV','Input Voltage':'6.0V DC','Current':'≥2.5A','Size':'175×75×33 mm','Weight':'260 g','OEM':'Available'} },
+      'JW-11':   { name:'High-Voltage Stun Gun',         img:'images/JW-11.png',   price:'$3.50', moq:'50 pcs',  cat:'Stun Gun',   specs:{'Colors':'Black / Purple / Pink','Charging':'USB rechargeable','Functions':'Electric Shock + LED','OEM':'Available','MOQ':'50 pcs'} },
+      'JW-102':  { name:'Dual-Mode Stun Gun',            img:'images/JW-102.png',  price:'$3.80', moq:'50 pcs',  cat:'Stun Gun',   specs:{'Output Voltage':'2800 KV','Input Voltage':'7.2V DC','Size':'121×48×18 mm','Weight':'111.5 g','Material':'Aerospace-grade aluminum','LED':'3W Bright','Colors':'Pink / Blue / Silver','OEM':'Available'} },
+      'JW-288':  { name:'Flashlight Stun Gun',           img:'images/JW-288.png',  price:'$3.50', moq:'100 pcs', cat:'Stun Gun',   specs:{'Output Voltage':'9000 KV','Input Voltage':'4.8V DC','Current':'≥2.5A','Size':'171(L)×35(Dia) mm','Weight':'160 g','LED':'3W','Material':'Aerospace-grade aluminum','Functions':'Shock + LED + Infrared','OEM':'Available'} },
+      'JW-309':  { name:'Palm Grip Stun Gun',            img:'images/JW-309.png',  price:'$3.80', moq:'100 pcs', cat:'Stun Gun',   specs:{'Size':'89×25×17 mm','Charging':'USB rechargeable','Functions':'Electric Shock + LED','OEM':'Available','MOQ':'100 pcs'} },
+      'JW-K59':  { name:'Keychain Stun Gun',             img:'images/JW-K59.png',  price:'$3.20', moq:'100 pcs', cat:'Stun Gun',   specs:{'Output Voltage':'20 KV','Working Voltage':'7.2V DC','Current':'2.5A','Total Length':'14 cm','Material':'All-aluminum body','LED Life':'50,000 hours','Charging':'USB cable','OEM':'Available'} },
+      'JW-K98':  { name:'Mini Keychain Stun Gun',        img:'images/JW-K98.png',  price:'$3.50', moq:'100 pcs', cat:'Stun Gun',   specs:{'Max Output':'2,000,000 V','Max Lumens':'281 lm','Beam Distance':'216 m','Beam Intensity':'19,256 cd','Max Runtime':'40 h','Size':'171×31×41 mm','Weight':'205 g','Working Voltage':'3.7V DC','Battery':'26350 Li-ion','Material':'Aircraft-grade aluminum','OEM':'Available'} },
+      'JW-1101': { name:'Multi-Function Stun Gun',       img:'images/JW-1101.png', price:'$4.20', moq:'50 pcs',  cat:'Stun Gun',   specs:{'Charging':'USB rechargeable','Functions':'Electric Shock + LED','OEM':'Available','MOQ':'50 pcs'} },
+      'JW-1108': { name:'Tactical Stun Gun',             img:'images/JW-1108.png', price:'$4.50', moq:'50 pcs',  cat:'Stun Gun',   specs:{'Output Voltage':'2800 KV','Input Voltage':'3.6–7.2V','Current Shock':'≤1.9A','Current Light':'≤0.8A','Size':'245×30 mm','Weight':'335 g','Ambient Temp':'-25°C to 55°C','OEM':'Available'} },
+      'JW-1188': { name:'Heavy-Duty Stun Gun',           img:'images/JW-1188.png', price:'$4.80', moq:'50 pcs',  cat:'Stun Gun',   specs:{'Output Voltage':'10,000 KV','Input Voltage':'7.2V DC','Size':'490×34×28 mm','Weight':'542 g','Material':'Aerospace-grade aluminum','LED':'3W Bright','Working Temp':'-25°C to 55°C','OEM':'Available'} },
+      'JW-1202': { name:'LED Flashlight Stun Gun',       img:'images/JW-1202.png', price:'$4.20', moq:'50 pcs',  cat:'Stun Gun',   specs:{'Output Voltage':'3800 KV','Input Voltage':'3.6V DC','Size':'110–130(L)×23(Dia) mm','Weight':'73 g','LED':'180 Lumen','Material':'Aerospace-grade aluminum','Charging':'USB rechargeable','OEM':'Available'} },
+      'JW-1321': { name:'Rechargeable Stun Gun',         img:'images/JW-1321.png', price:'$4.50', moq:'50 pcs',  cat:'Stun Gun',   specs:{'Charging':'USB rechargeable','Functions':'Electric Shock + LED','OEM':'Available','MOQ':'50 pcs'} },
+      'JW-1502': { name:'Tactical Stun Gun',             img:'images/JW-1502.png', price:'$5.00', moq:'50 pcs',  cat:'Stun Gun',   specs:{'Output Voltage':'>1000 KV','Input Voltage':'5V DC','Current':'≥1.8A','Size':'89×25×17 mm','Weight':'52 g','Battery':'Rechargeable lithium','OEM':'Available'} },
+      'JW-2021': { name:'Rechargeable Stun Gun',         img:'images/JW-2021.png', price:'$3.80', moq:'50 pcs',  cat:'Stun Gun',   specs:{'Colors':'All colors available','Charging':'USB rechargeable','Functions':'Electric Shock + LED','OEM':'Available','MOQ':'50 pcs'} },
+      'JW-2022': { name:'USB Rechargeable Stun Gun',     img:'images/JW-2022.png', price:'$4.20', moq:'50 pcs',  cat:'Stun Gun',   specs:{'Charging':'USB rechargeable','Functions':'Electric Shock + LED','OEM':'Available','MOQ':'50 pcs'} },
+      'JW-709':  { name:'High-Power Stun Gun',           img:'images/JW-709.png',  price:'$4.50', moq:'50 pcs',  cat:'Stun Gun',   specs:{'Charging':'USB rechargeable','Functions':'Electric Shock + LED','OEM':'Available','MOQ':'50 pcs'} },
+      'JW-800':  { name:'Super Stun Gun',                img:'images/JW-800.png',  price:'$5.50', moq:'50 pcs',  cat:'Stun Gun',   specs:{'Output Voltage':'60,000 KV','Input Voltage':'6V DC','Current':'<1.9A','Size':'105×52×22 mm','AC Input':'110V–220V','OEM':'Available'} },
+      'JW-806':  { name:'Heavy-Duty Stun Gun',           img:'images/JW-806.png',  price:'$5.80', moq:'50 pcs',  cat:'Stun Gun',   specs:{'Output Voltage':'4000 KV','Input Voltage':'3.6V DC','Current':'≥2A','Size':'58×24×76 mm','Weight':'60 g','Material':'ABS','Functions':'Shock + LED','OEM':'Available'} },
+      'JW-8810': { name:'Mega-Power Stun Gun',           img:'images/JW-8810.png', price:'$6.50', moq:'50 pcs',  cat:'Stun Gun',   specs:{'Charging':'USB rechargeable','Functions':'Electric Shock + LED','OEM':'Available','MOQ':'50 pcs'} },
+      'JW-905':  { name:'Large Capacity Stun Gun',       img:'images/JW-905.png',  price:'$5.50', moq:'50 pcs',  cat:'Stun Gun',   specs:{'Colors':'Black / Blue / Pink','Charging':'USB rechargeable','Functions':'Electric Shock + LED','OEM':'Available','MOQ':'50 pcs'} },
+      'JW-910A': { name:'High-Output Stun Gun',          img:'images/JW-910A.png', price:'$5.80', moq:'50 pcs',  cat:'Stun Gun',   specs:{'Output Voltage':'10,000 KV','Size':'30×168 mm','Weight':'180 g','LED':'281 Lumen','Functions':'Electric Shock + LED','OEM':'Available'} },
+      'JW-928':  { name:'Dual-Shock Stun Gun',           img:'images/JW-928.png',  price:'$5.50', moq:'50 pcs',  cat:'Stun Gun',   specs:{'Output Voltage':'4000 KV','Working Voltage':'4.8V DC','Current Shock':'1.9A','Current Light':'0.8A','Size':'169×30×52 mm','Weight':'500 g','Battery':'Rechargeable lithium','OEM':'Available'} },
+      'JW-9005': { name:'Professional Stun Gun',         img:'images/JW-9005.png', price:'$6.80', moq:'50 pcs',  cat:'Stun Gun',   specs:{'Output Voltage':'3000 KV','Input Voltage':'6.0V DC','Current':'≥2.5A','Size':'170×44×45 mm','Weight':'206 g','OEM':'Available'} },
+      'JW-X8':   { name:'X-Series Stun Gun',             img:'images/JW-X8.png',   price:'$4.80', moq:'50 pcs',  cat:'Stun Gun',   specs:{'Output Voltage':'7000 KV','Input Voltage':'3.6–7.2V','Current':'≥2.5A','Size':'34×345 mm','Weight':'390 g','Material':'Aluminum shell','Functions':'Shock + LED (3 modes) + Baton','OEM':'Available'} },
+      'JW-X10':  { name:'X-Series Pro Stun Gun',         img:'images/JW-X10.png',  price:'$5.50', moq:'50 pcs',  cat:'Stun Gun',   specs:{'Output Voltage':'10,000 KV','Input Voltage':'6V DC','Size':'420×34 mm','Weight':'539 g','Battery':'2× 18650 Li-ion','Material':'Aerospace-grade aluminum','LED Modes':'High / Low / Strobe','Functions':'Shock + LED + Telescopic baton','OEM':'Available'} },
+      'JW-PRO':  { name:'Pro Series Stun Gun',           img:'images/JW-PRO.png',  price:'$9.50', moq:'20 pcs',  cat:'Stun Gun',   specs:{'Output Voltage':'3800 KV','Input Voltage':'3.6V DC','Size':'110–130(L)×23(Dia) mm','Weight':'73 g','LED':'180 Lumen','Material':'ABS','Functions':'Shock + LED','OEM':'Available'} },
+      'JW-1701': { name:'Stun Baton',                    img:'images/JW-1701.png', price:'$7.50', moq:'20 pcs',  cat:'Stun Baton', specs:{'Output Voltage':'≥6000 KV','Input Voltage':'7.2V DC','Current':'≥2A','Size':'Φ40×175 mm','Weight':'220 g','Charging':'External charger','OEM':'Available'} },
+      'JW-1705': { name:'Pro Stun Baton',                img:'images/JW-1705.png', price:'$8.50', moq:'20 pcs',  cat:'Stun Baton', specs:{'Colors':'Black / Blue / Pink','Charging':'USB rechargeable','Type':'Pro baton','Functions':'Electric Shock + LED','OEM':'Available','MOQ':'20 pcs'} },
+      'JW-1901': { name:'Expandable Stun Baton',         img:'images/JW-1901.png', price:'$9.00', moq:'20 pcs',  cat:'Stun Baton', specs:{'Output Voltage':'≥10,000 KV','Input Voltage':'DC 4.8V','Current':'2.5A','Size':'89×25×17 mm','Type':'Expandable','Functions':'Electric Shock + LED','OEM':'Available'} },
+      'JW-6618': { name:'Flashlight Stun Baton',         img:'images/JW-6618.png', price:'$6.80', moq:'50 pcs',  cat:'Stun Baton', specs:{'Type':'Flashlight baton','Functions':'Electric Shock + High-power LED','Charging':'USB rechargeable','OEM':'Available','MOQ':'50 pcs'} },
+      'JW-6800': { name:'Tactical Flashlight Stun Gun',  img:'images/JW-6800.png', price:'$7.50', moq:'20 pcs',  cat:'Stun Baton', specs:{'Type':'Tactical flashlight','Functions':'Electric Shock + LED','Charging':'USB rechargeable','OEM':'Available','MOQ':'20 pcs'} },
+      'JW-T10':  { name:'Tactical Stun Baton',           img:'images/JW-T10.png',  price:'$11.00',moq:'20 pcs',  cat:'Stun Baton', specs:{'Type':'Tactical baton','Functions':'Electric Shock + LED','Charging':'USB rechargeable','OEM':'Available','MOQ':'20 pcs'} },
+      'TDS-1806':{ name:'Stun Baton',                    img:'images/TDS-1806.png',price:'$8.00', moq:'20 pcs',  cat:'Stun Baton', specs:{'Output Voltage':'>1000 KV','Input Voltage':'5V DC','Current':'≥1.8A','Size':'102×40×17 mm','Weight':'37.8 g','Charging':'USB rechargeable','OEM':'Available'} },
+      'TDS-1903':{ name:'Tactical Stun Baton',           img:'images/TDS-1903.png',price:'$9.50', moq:'20 pcs',  cat:'Stun Baton', specs:{'Weight':'77 g','Size':'7"×2.25"×1.062"','Battery':'Built-in rechargeable','Charging':'USB','OEM':'Available'} },
+      // ── Pepper Sprays (all patterns fully customisable) ──
+      'Palm':      { name:'Palm Mini Pepper Spray',          img:'images/Palm Pepper Spray.png',      price:'$1.10', moq:'200 pcs', cat:'Pepper Spray', specs:{'Volume':'20 ml','Formula':'OC (Oleoresin Capsicum)','Design':'Palm-size mini','Custom Print':'Available','MOQ':'200 pcs','Note':'All patterns can be customised'} },
+      'Standard':  { name:'Standard Pepper Spray',           img:'images/Pepper Spray.png',            price:'$0.75', moq:'200 pcs', cat:'Pepper Spray', specs:{'Sizes':'4 oz / 9 oz / 16 oz','Price 4oz':'$0.75','Price 9oz':'$6.50','Price 16oz':'$7.00','Custom Print':'Available','MOQ':'200 pcs','Note':'All patterns can be customised'} },
+      'CS':        { name:'CS Formula Pepper Spray',         img:'images/CS Pepper Spray.png',         price:'$0.75', moq:'200 pcs', cat:'Pepper Spray', specs:{'Formula':'CS (2-Chlorobenzalmalononitrile)','Sizes':'4 oz / 9 oz / 16 oz','Price 4oz':'$0.75','Price 9oz':'$6.50','Price 16oz':'$7.00','Custom Print':'Available','MOQ':'200 pcs'} },
+      'JA':        { name:'JA Series Pepper Spray',          img:'images/JA Pepper Spray.png',         price:'$0.75', moq:'200 pcs', cat:'Pepper Spray', specs:{'Sizes':'4 oz / 9 oz / 16 oz','Price 4oz':'$0.75','Price 9oz':'$6.50','Price 16oz':'$7.00','Custom Print':'Available','MOQ':'200 pcs','Note':'All patterns can be customised'} },
+      'Guard':     { name:'Guard Pepper Spray',              img:'images/Guard Pepper Spray.png',      price:'$0.75', moq:'200 pcs', cat:'Pepper Spray', specs:{'Sizes':'4 oz / 9 oz / 16 oz','Price 4oz':'$0.75','Price 9oz':'$6.50','Price 16oz':'$7.00','Custom Print':'Available','MOQ':'200 pcs','Note':'All patterns can be customised'} },
+      'Lipstick':  { name:'Lipstick Concealed Pepper Spray', img:'images/Lipstick Pepper Spray.png',   price:'$0.75', moq:'200 pcs', cat:'Pepper Spray', specs:{'Volume':'20 ml','Formula':'OC','Design':'Lipstick-style concealed carry','Custom Print':'Available','MOQ':'200 pcs','Note':'All patterns can be customised'} },
+      'Butterfly': { name:'Butterfly Design Pepper Spray',   img:'images/BUTTERFLY Pepper Spray.png',  price:'$0.75', moq:'200 pcs', cat:'Pepper Spray', specs:{'Sizes':'4 oz / 9 oz / 16 oz','Price 4oz':'$0.75','Price 9oz':'$6.50','Price 16oz':'$7.00','Custom Print':'Available','MOQ':'200 pcs','Note':'All patterns can be customised'} },
+      'ForeverLove':{ name:'Forever Love Pepper Spray',      img:'images/Forever love Pepper Spray.png',price:'$0.75',moq:'200 pcs', cat:'Pepper Spray', specs:{'Volume':'20 ml','Formula':'OC','Design':'Custom romantic pattern','Custom Print':'Available','MOQ':'200 pcs','Note':'All patterns can be customised'} },
+      'PS-17':     { name:'Pepper Spray Model 17',           img:'images/Pepper Spray17.png',          price:'$0.75', moq:'200 pcs', cat:'Pepper Spray', specs:{'Sizes':'4 oz / 9 oz / 16 oz','Price 4oz':'$0.75','Price 9oz':'$6.50','Price 16oz':'$7.00','Custom Print':'Available','MOQ':'200 pcs'} },
+      'PS-18':     { name:'Pepper Spray Model 18',           img:'images/Pepper Spray18.png',          price:'$0.75', moq:'200 pcs', cat:'Pepper Spray', specs:{'Sizes':'4 oz / 9 oz / 16 oz','Price 4oz':'$0.75','Price 9oz':'$6.50','Price 16oz':'$7.00','Custom Print':'Available','MOQ':'200 pcs'} },
+      '007PS':     { name:'007 Series Pepper Spray',         img:'images/007PS Pepper Spray.png',      price:'$0.75', moq:'200 pcs', cat:'Pepper Spray', specs:{'Sizes':'4 oz / 9 oz / 16 oz','Price 4oz':'$0.75','Price 9oz':'$6.50','Price 16oz':'$7.00','Custom Print':'Available','MOQ':'200 pcs','Note':'All patterns can be customised'} },
+      'KO':        { name:'KO Pepper Spray',                 img:'images/KO Pepper Spray.png',         price:'$0.75', moq:'200 pcs', cat:'Pepper Spray', specs:{'Sizes':'4 oz / 9 oz / 16 oz','Price 4oz':'$0.75','Price 9oz':'$6.50','Price 16oz':'$7.00','Custom Print':'Available','MOQ':'200 pcs','Note':'All patterns can be customised'} },
+      'PS-19':     { name:'Pepper Spray Model 19',           img:'images/Pepper Spray19.png',          price:'$0.75', moq:'200 pcs', cat:'Pepper Spray', specs:{'Sizes':'4 oz / 9 oz / 16 oz','Price 4oz':'$0.75','Price 9oz':'$6.50','Price 16oz':'$7.00','Custom Print':'Available','MOQ':'200 pcs'} },
+      'PS-20':     { name:'Pepper Spray Model 20',           img:'images/Pepper Spray20.png',          price:'$0.75', moq:'200 pcs', cat:'Pepper Spray', specs:{'Sizes':'4 oz / 9 oz / 16 oz','Price 4oz':'$0.75','Price 9oz':'$6.50','Price 16oz':'$7.00','Custom Print':'Available','MOQ':'200 pcs'} },
+      'BodyGuard': { name:'Body Guard Pepper Spray',         img:'images/BODY-GUARD Pepper Spray.png', price:'$0.75', moq:'200 pcs', cat:'Pepper Spray', specs:{'Sizes':'4 oz / 9 oz / 16 oz','Price 4oz':'$0.75','Price 9oz':'$6.50','Price 16oz':'$7.00','Custom Print':'Available','MOQ':'200 pcs','Note':'All patterns can be customised'} },
+      'NATO':      { name:'NATO Formula Pepper Spray',       img:'images/NATO Pepper Spray.png',       price:'$0.75', moq:'200 pcs', cat:'Pepper Spray', specs:{'Sizes':'4 oz / 9 oz / 16 oz','Price 4oz':'$0.75','Price 9oz':'$6.50','Price 16oz':'$7.00','Custom Print':'Available','MOQ':'200 pcs','Note':'All patterns can be customised'} },
+      'PS-21':     { name:'Pepper Spray Model 21',           img:'images/Pepper Spray21.png',          price:'$0.75', moq:'200 pcs', cat:'Pepper Spray', specs:{'Sizes':'9 oz / 16 oz','Price 9oz':'$6.50','Price 16oz':'$7.00','Custom Print':'Available','MOQ':'200 pcs'} },
+      'Police':    { name:'Police Grade Pepper Spray',       img:'images/Police Pepper Spray.png',     price:'$0.75', moq:'200 pcs', cat:'Pepper Spray', specs:{'Sizes':'4 oz / 9 oz / 16 oz','Price 4oz':'$0.75','Price 9oz':'$6.50','Price 16oz':'$7.00','Custom Print':'Available','MOQ':'200 pcs','Note':'All patterns can be customised'} },
+      'Kratos':    { name:'Kratos Tactical Pepper Spray',    img:'images/KRATOS Pepper Spray.png',     price:'$0.75', moq:'200 pcs', cat:'Pepper Spray', specs:{'Sizes':'4 oz / 9 oz / 16 oz','Price 4oz':'$0.75','Price 9oz':'$6.50','Price 16oz':'$7.00','Custom Print':'Available','MOQ':'200 pcs','Note':'All patterns can be customised'} },
+      'Takedown':  { name:'Takedown Tactical Pepper Spray',  img:'images/TAKEDOWN Pepper Spray.png',   price:'$6.50', moq:'50 pcs',  cat:'Pepper Spray', specs:{'Sizes':'9 oz / 16 oz','Price 9oz':'$6.50','Price 16oz':'$7.00','Custom Print':'Available','MOQ':'50 pcs','Note':'All patterns can be customised'} },
+    };
+
+    function openModal(id) {
+      const p = PRODUCTS[id];
+      if (!p) return;
+      document.getElementById('modalImg').src = p.img;
+      document.getElementById('modalImg').alt = p.name;
+      document.getElementById('modalBadge').textContent = p.cat;
+      document.getElementById('modalName').textContent = p.name;
+      document.getElementById('modalDesc').textContent =
+        'Factory-direct wholesale pricing. OEM / private label available. Contact us via WhatsApp for a detailed quote and full technical specifications.';
+      // Build specs grid
+      const specsEl = document.getElementById('modalSpecs');
+      specsEl.innerHTML = '';
+      Object.entries(p.specs).forEach(([k, v]) => {
+        specsEl.innerHTML += `<div class="spec-item"><p class="spec-label">${k}</p><p class="spec-val">${v}</p></div>`;
+      });
+      const msg = encodeURIComponent(`Hi, I'm interested in wholesale pricing for ${id} ${p.name}. Please share full specs and pricing.`);
+      document.getElementById('modalWa').href = `https://wa.me/8618633471613?text=${msg}`;
+      document.getElementById('modalOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // ── MOBILE MENU ──
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+
+    // ── TAB SWITCHING ──
+    function switchTab(which) {
+      document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', (i === 0 && which === 'stun') || (i === 1 && which === 'pepper'));
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + which).classList.add('active');
+      document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ── FADE-UP OBSERVER ──
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // ── COUNTER ANIMATION ──
+    function animateCounter(el, target) {
+      const dur = 1600, start = performance.now();
+      const suffix = target >= 100 ? '+' : '';
+      function step(now) {
+        const p = Math.min((now - start) / dur, 1);
+        const e = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(e * target) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    const cObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          animateCounter(e.target, parseInt(e.target.dataset.target));
+          cObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('[data-target]').forEach(el => cObserver.observe(el));
+
+    // ── HERO SCROLL EFFECTS ──
+    (function() {
+      const sections = [
+        document.getElementById('hs1'),
+        document.getElementById('hs2'),
+        document.getElementById('hs3')
+      ];
+      const dots = document.querySelectorAll('.sdot');
+      const scrollDotsEl = document.getElementById('scroll-dots');
+
+      window.scrollToSection = function(i) {
+        sections[i].scrollIntoView({ behavior: 'smooth' });
+      };
+
+      // Colors: hs1 = #050A14, hs2 = #5C0000
+      const bgColors = [[5,10,20],[92,0,0]];
+      function lerp(a,b,t){ return a+(b-a)*t; }
+      function lerpColor(c1,c2,t){
+        return [Math.round(lerp(c1[0],c2[0],t)),Math.round(lerp(c1[1],c2[1],t)),Math.round(lerp(c1[2],c2[2],t))];
+      }
+
+      let ticking = false;
+      function onScroll(){
+        if(!ticking){ requestAnimationFrame(update); ticking=true; }
+      }
+
+      function update(){
+        ticking = false;
+        const scrollY = window.scrollY;
+        const vh = window.innerHeight;
+        const heroHeight = heroWrapper ? heroWrapper.offsetHeight : vh*3;
+
+        // Active section
+        let activeIdx = 0;
+        sections.forEach((s,i)=>{
+          if(s.getBoundingClientRect().top <= vh*0.5) activeIdx = i;
+        });
+
+        // Dots
+        dots.forEach((d,i)=> d.classList.toggle('active', i===activeIdx));
+
+        // Cylinder fades out on section 3 — removed
+
+        // Background interpolation between hs1 and hs2
+        if(activeIdx < 2){
+          const s1top = sections[0].offsetTop;
+          const s2top = sections[1].offsetTop;
+          const progress = Math.max(0, Math.min(1, (scrollY-s1top)/(s2top-s1top)));
+          const c = lerpColor(bgColors[0], bgColors[1], progress);
+          document.body.style.background = `rgb(${c[0]},${c[1]},${c[2]})`;
+        } else {
+          document.body.style.background = '#050A14';
+        }
+
+        // Hide dots when past hero
+        if(scrollDotsEl){
+          const past = scrollY > heroHeight - vh*0.5;
+          scrollDotsEl.style.opacity = past ? '0' : '1';
+          scrollDotsEl.style.pointerEvents = past ? 'none' : 'auto';
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      // Fade-in observer for hero-content
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+      }, { threshold: 0.3 });
+      document.querySelectorAll('.hero-content').forEach(el=> io.observe(el));
+
+      // Trigger first section on load
+      setTimeout(()=>{
+        const first = document.querySelector('#hs1 .hero-content');
+        if(first) first.classList.add('visible');
+      }, 100);
+    })();
+  </script>
+</body>
+</html>
